@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Bank</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .heading {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+
+<body class="bg-blue-50 relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
+
+
+  <a href="index.html" class="fixed top-6 left-6 group flex justify-center items-center text-sm font-bold z-50">
+    <div
+      class="shadow-md flex items-center gap-0 group-hover:gap-2 bg-gradient-to-br from-blue-400/70 to-blue-600/70 p-3 rounded-lg cursor-pointer duration-300">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+        class="w-5 h-5 stroke-white">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 
+        1.591 0L21.75 12M4.5 9.75v10.125c0 
+        .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 
+        1.125-1.125h2.25c.621 0 1.125.504 
+        1.125 1.125V21h4.125c.621 0 
+        1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      </svg>
+      <span class="text-[0px] group-hover:text-sm text-white duration-300">Home</span>
+    </div>
+  </a>
+
+
+
+  <div
+    class="form w-[500px] rounded-xl shadow-2xl overflow-hidden z-10 relative py-10 px-10 bg-[#FFF7F1]/50 flex flex-col items-center justify-center gap-6 transition-all duration-300 backdrop-blur-md">
+
+    <div class="w-full">
+      <p class="text-3xl text-blue-500 pb-6 text-center font-semibold heading">Login to Your Account</p>
+
+
+      <form class="space-y-5">
+        <div>
+          <label for="accNumber" class="block mb-2 text-sm font-medium text-gray-900">Account Number</label>
+          <input type="text" id="accNumber"
+            class="w-full p-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+            placeholder="Enter account number" required>
+        </div>
+
+        <div>
+          <label for="userPassword" class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+          <input type="password" id="userPassword"
+            class="w-full p-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+            placeholder="Enter password" required>
+        </div>
+
+        <div class="flex items-center">
+          <input id="remember" type="checkbox"
+            class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+          <label for="remember" class="ml-2 text-sm text-gray-700">Remember me</label>
+        </div>
+
+        <div>
+          <button type="button" onclick="login()"
+            class="w-full bg-blue-400 text-white py-3 rounded-lg font-medium hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition">
+            Login
+          </button>
+        </div>
+
+        <div class="mt-4 text-center">
+          <p class="text-sm text-gray-700">
+            New here?
+            <a href="./register.html"
+              class="text-blue-900 font-semibold hover:underline hover:text-lg transition-all duration-200">
+              Register now
+            </a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function login(event) {
+      if (event) event.preventDefault();
+
+
+      let acno = document.getElementById("accNumber").value;
+      let password = document.getElementById("userPassword").value;
+
+      if (acno === "" || password === "") {
+        alert("Please fill the form");
+        return;
+      }
+
+
+      let registerData = JSON.parse(localStorage.getItem("userData"));
+      console.log(registerData);
+
+      if (!registerData) {
+        alert("No registered account found. Please register first!");
+        return;
+      }
+
+      if (registerData.accNo === acno) {
+        if (registerData.password === password) {
+          alert("Login successful");
+
+          sessionStorage.setItem("userData", JSON.stringify(registerData));
+
+          window.location.href = "transaction.html";
+        } else {
+          alert("Incorrect password");
+        }
+      } else {
+        alert("Invalid Account Number");
+      }
+    }
+
+  </script>
+
+
+
+</body>
+
+</html>

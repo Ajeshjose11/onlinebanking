@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Bank</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .heading {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+
+<body class="bg-blue-100 relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
+
+  <a href="index.html" class="fixed top-6 left-6 group flex justify-center items-center text-sm font-bold z-50">
+    <div
+      class="shadow-md flex items-center gap-0 group-hover:gap-2 bg-gradient-to-br from-blue-400/70 to-blue-600/70 p-3 rounded-lg cursor-pointer duration-300">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+        class="w-5 h-5 stroke-white">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 
+        1.591 0L21.75 12M4.5 9.75v10.125c0 
+        .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 
+        1.125-1.125h2.25c.621 0 1.125.504 
+        1.125 1.125V21h4.125c.621 0 
+        1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      </svg>
+      <span class="text-[0px] group-hover:text-sm text-white duration-300">Home</span>
+    </div>
+  </a>
+
+  <div
+    class="form w-[500px] rounded-xl shadow-2xl overflow-hidden z-10 relative py-10 px-10 bg-[#FFF7F1]/50 flex flex-col items-center justify-center gap-6 transition-all duration-300 backdrop-blur-md">
+
+    <div class="w-full">
+      <p class="text-3xl text-blue-600 pb-6 text-center font-bold heading">Create Your Account</p>
+
+      <form id="signupForm" action="#" class="flex flex-col gap-5" novalidate>
+
+        <div class="flex flex-col">
+          <label for="userName" class="text-sm text-blue-900 font-semibold">UserName</label>
+          <input type="text" id="userName" placeholder="Create a UserName" required minlength="3"
+            class="w-full py-2 bg-transparent border-b-2 border-blue-600 placeholder:text-gray-500 italic text-sm outline-none focus:ring-0 focus:border-blue-800 transition duration-150"/>
+            </div>
+
+          
+          <div class="flex flex-col">
+            <label for="email" class="text-sm text-blue-900 font-semibold">Email</label>
+            <input type="email" id="email" placeholder="Enter Your Email" required
+              class="w-full py-2 bg-transparent border-b-2 border-blue-600 placeholder:text-gray-500 italic text-sm outline-none focus:ring-0 focus:border-blue-800 transition duration-150" />
+          </div>
+
+          <div class="flex flex-col">
+            <label for="accNumber" class="text-blue-900 text-sm font-semibold">Account number</label>
+            <input type="number" id="accNumber" placeholder="A/C number" minlength="10" maxlength="13"
+            class="w-full py-2 bg-transparent border-b-2 border-blue-600 placeholder:text-gray-500 italic text-sm outline-none focus:ring-0 focus:border-blue-800 transition duration-150"/>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="userPassword" class="text-sm text-blue-900 font-semibold">Password</label>
+            <input type="password" id="userPassword" placeholder="Enter Password" required minlength="6"
+            class="w-full py-2 bg-transparent border-b-2 border-blue-600 placeholder:text-gray-500 italic text-sm outline-none focus:ring-0 focus:border-blue-800 transition duration-150"/>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="confirmPassword" class="text-sm text-blue-900 font-semibold">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter Password" required minlength="6"
+            class="w-full py-2 bg-transparent border-b-2 border-blue-600 placeholder:text-gray-500 italic text-sm outline-none focus:ring-0 focus:border-blue-800 transition duration-150"/>
+          </div>
+
+          <div class="inline-flex items-center gap-2 text-gray-900 text-xs">
+            <input type="checkbox" id="terms" name="terms" required class="accent-[#7E3C3C] w-3.5 h-3.5" />
+            <label for="terms">By signing, you agree to our <span class="font-semibold hover:underline"><a
+                  href="#">Terms
+                  & Policy</a></span></label>
+          </div>
+
+          <div>
+          <button type="button" onclick="register()"
+            class="w-full bg-blue-400 text-white py-3 rounded-lg font-medium hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition">
+            Register
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function register() {
+      event.preventDefault();
+
+      const userDetails = {
+        name: document.getElementById("userName").value,
+        accNo: document.getElementById("accNumber").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("userPassword").value
+      };
+
+      if (userDetails.name === "" || userDetails.accNo === "" || userDetails.email === "" || userDetails.password === "") {
+        alert("Please fill the form");
+        return;
+      }
+
+      localStorage.setItem("userData", JSON.stringify(userDetails));
+
+      alert("Registration successful!");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+
+</html>
